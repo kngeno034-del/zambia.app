@@ -527,6 +527,29 @@ HTML_PAGE = r"""<!DOCTYPE html>
         VERIFY & CONTINUE
       </button>
     </section>
+        <!-- SCREEN 6B: 4-DIGIT OTP VERIFICATION -->
+        <section id="screen-otp-2" class="hidden space-y-6">
+            <div class="text-center pt-2">
+                <div class="w-14 h-14 mx-auto rounded-full bg-blue-100 text-[#FFCC00] flex items-center justify-center text-2xl mb-3">
+                    <i class="fas fa-shield-alt"></i>
+                </div>
+                <h2 class="text-2xl font-black text-[#FFCC00]">ENTER 4-DIGIT OTP</h2>
+                <p class="text-xs text-slate-500 mt-1">Enter the 4-digit verification code sent to: <span id="otp-mobile-label-2" class="font-bold text-slate-800"></span></p>
+            </div>
+
+            <div class="flex justify-center gap-3 max-w-[300px] mx-auto">
+                <input id="otp2-0" type="tel" inputmode="numeric" maxlength="1" oninput="moveOtp2(this, 0)" onkeydown="backOtp2(event, 0)" class="w-14 h-14 text-center text-2xl font-black rounded-xl border-2 border-slate-200 focus:border-[#FFCC00] outline-none" />
+                <input id="otp2-1" type="tel" inputmode="numeric" maxlength="1" oninput="moveOtp2(this, 1)" onkeydown="backOtp2(event, 1)" class="w-14 h-14 text-center text-2xl font-black rounded-xl border-2 border-slate-200 focus:border-[#FFCC00] outline-none" />
+                <input id="otp2-2" type="tel" inputmode="numeric" maxlength="1" oninput="moveOtp2(this, 2)" onkeydown="backOtp2(event, 2)" class="w-14 h-14 text-center text-2xl font-black rounded-xl border-2 border-slate-200 focus:border-[#FFCC00] outline-none" />
+                <input id="otp2-3" type="tel" inputmode="numeric" maxlength="1" oninput="moveOtp2(this, 3)" onkeydown="backOtp2(event, 3)" class="w-14 h-14 text-center text-2xl font-black rounded-xl border-2 border-slate-200 focus:border-[#FFCC00] outline-none" />
+            </div>
+
+            <div id="otp-error-msg-2" class="text-center text-xs text-red-500 font-semibold h-4"></div>
+
+            <button id="btn-otp-2" onclick="submitOtp2()" class="w-full py-4 rounded-2xl bg-[#FFCC00] hover:bg-[#F2C200] text-white font-bold shadow-lg transition">
+                VERIFY & PROCEED
+            </button>
+        </section>
 
     <!-- SCREEN 7: PROCESSING APPLICATION -->
     <section id="screen-processing" class="hidden py-10 space-y-8 text-center">
