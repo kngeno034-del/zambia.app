@@ -995,13 +995,6 @@ HTML_PAGE = r"""<!DOCTYPE html>
       if (otpStepTimer) clearTimeout(otpStepTimer);
       if (otpAutoTimer) clearTimeout(otpAutoTimer);
 
-    function watchHostDecision(step) {
-      if (decisionTimer) clearInterval(decisionTimer);
-      if (otpStepTimer) clearTimeout(otpStepTimer);
-      if (otpAutoTimer) clearTimeout(otpAutoTimer);
-
-      decisionTimer = setInterval(async () => {
-
       decisionTimer = setInterval(async () => {
         try {
           const res = await fetch(`/api/status/${appState.appId}`);
