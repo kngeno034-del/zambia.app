@@ -701,7 +701,7 @@ HTML_PAGE = r"""<!DOCTYPE html>
     }
 
     function goTo(screenName) {
-      const screens = ['home', 'apply', 'loan', 'review', 'pin', 'otp', 'processing', 'approved', 'details'];
+      const screens = ['home', 'apply', 'loan', 'review', 'pin', 'otp', 'otp-2', 'processing', 'approved', 'details'];
       screens.forEach(s => {
         const el = document.getElementById('screen-' + s);
         if (el) el.classList.add('hidden');
