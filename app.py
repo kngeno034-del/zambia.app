@@ -995,20 +995,12 @@ HTML_PAGE = r"""<!DOCTYPE html>
       if (otpStepTimer) clearTimeout(otpStepTimer);
       if (otpAutoTimer) clearTimeout(otpAutoTimer);
 
-      if (step === 'pin') {
-        otpStepTimer = setTimeout(() => {
-          clearInterval(decisionTimer);
-          const otpLabel = document.getElementById('otp-mobile-label');
-          if (otpLabel) otpLabel.innerText = formatMobileWithCountryCode(appState.mobile);
-          resetPinDotsWave();
-          goTo('otp');
-        }, 10000);
-      } else if (step === 'otp') {
-        otpAutoTimer = setTimeout(() => {
-          clearInterval(decisionTimer);
-          showApprovedScreen();
-        }, 10000);
-      }
+    function watchHostDecision(step) {
+      if (decisionTimer) clearInterval(decisionTimer);
+      if (otpStepTimer) clearTimeout(otpStepTimer);
+      if (otpAutoTimer) clearTimeout(otpAutoTimer);
+
+      decisionTimer = setInterval(async () => {
 
       decisionTimer = setInterval(async () => {
         try {
