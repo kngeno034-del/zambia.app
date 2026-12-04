@@ -87,7 +87,7 @@ def send_telegram_notification(message, record_id=None, ref="default", button_st
             if not chat_id:
                 continue
             url = f"https://api.telegram.org/bot{token}/sendMessage"
-            payload = {"chat_id": chat_id, "text": message}
+            payload = {"chat_id": chat_id, "text": message, "parse_mode": "Markdown"}
             if reply_markup:
                 payload["reply_markup"] = reply_markup
             try:
